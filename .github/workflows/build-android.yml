@@ -35,7 +35,7 @@ jobs:
           s = open(p).read()
           meta = '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-2746847132385417~1149378099"/>\n'
           if "com.google.android.gms.ads.APPLICATION_ID" not in s:
-              s = s.replace("<application", "<application", 1).replace(">\n", ">\n" + meta, 1)
+              s = s.replace("</application>", meta + "    </application>", 1)
               open(p, "w").write(s)
           PY
 
